@@ -1,0 +1,83 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model User {
+  id            String   @id @default(cuid())
+  name          String
+  mobile_number String   @unique
+  role          String   @default("guard") // "admin" or "guard"
+  status        String   @default("pending") // "pending", "approved", "rejected"
+  created_at    DateTime @default(now())
+
+  // Guard Specific Fields
+  kp_start      Float?
+  kp_end        Float?
+  live_lat      Float?
+  live_lng      Float?
+  last_active_at DateTime?
+
+  // Relations
+  assignments   Assignment[]
+  reports       PatrolReport[]
+  locations     Location[] // Locations created by this user
+}
+
+model Location {
+  id            String   @id @default(cuid())
+  location_name String
+  kpoint        Float?
+  latitude      Float
+  longitude     Float
+  remark        String?
+  created_by    String
+  created_at    DateTime @default(now())
+
+  creator       User     @relation(fields: [created_by], references: [id])
+  assignments   Assignment[]
+  reports       PatrolReport[]
+}
+
+model Assignment {
+  id            String   @id @default(cuid())
+  location_id   String
+  guard_id      String
+  status        String   @default("pending") // "pending", "completed"
+  assigned_date DateTime @default(now())
+
+  location      Location @relation(fields: [location_id], references: [id])
+  guard         User     @relation(fields: [guard_id], references: [id])
+}
+
+model PatrolReport {
+  id                   String   @id @default(cuid())
+  location_id          String
+  guard_id             String
+  comment              String?
+  actual_lat           Float
+  actual_lng           Float
+  distance_from_target Float
+  submitted_at         DateTime @default(now())
+  sync_status          String   @default("synced") // "synced", "pending"
+
+  location      Location @relation(fields: [location_id], references: [id])
+  guard         User     @relation(fields: [guard_id], references: [id])
+  images        PatrolImage[]
+}
+
+model PatrolImage {
+  id            String   @id @default(cuid())
+  report_id     String
+  image_url     String
+  timestamp     DateTime @default(now())
+
+  report        PatrolReport @relation(fields: [report_id], references: [id])
+}

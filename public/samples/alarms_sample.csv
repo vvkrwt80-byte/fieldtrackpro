@@ -1,0 +1,9 @@
+Start Date/Time,End Date/Time,Duration(HH:MM:SS),Classification,KPoint,Latitude,Longitude,Zone Name
+2026-03-20 04:45,2026-03-20 05:10,0:25:00,Manual digging,12.45,18.5221,73.8567,North Hub
+2026-03-20 06:15,2026-03-20 07:00,0:45:00,Mechanical digging,12.62,18.5211,73.8541,North Hub
+2026-03-21 19:40,2026-03-21 20:30,0:50:00,Manual digging,18.72,18.4801,73.8204,West Spur
+2026-03-21 23:10,2026-03-22 02:20,3:10:00,Mechanical digging,25.10,18.5042,73.7991,West Spur
+2026-03-22 09:05,2026-03-22 09:22,0:17:00,Other,30.52,18.5533,73.9011,Central
+2026-03-22 21:25,2026-03-22 22:05,0:40:00,Manual digging,18.65,18.5055,73.8400,West Spur
+2026-03-23 00:30,2026-03-23 01:30,1:00:00,Mechanical digging,12.40,18.5310,73.8600,North Hub
+2026-03-23 14:10,2026-03-23 15:00,0:50:00,Manual digging,25.30,18.4950,73.7800,East Wing
